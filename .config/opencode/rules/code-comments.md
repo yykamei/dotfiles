@@ -2,8 +2,8 @@
 
 ## When this rule applies
 
-When writing or editing source code, or when reviewing code where the
-question of adding/removing comments arises.
+When writing or editing source code or configuration, or when reviewing a
+change where the question of adding/removing comments arises.
 
 ## Principle: Comments Signal Missing Abstraction
 
@@ -65,12 +65,52 @@ Only write comments that explain:
 
 - **Why not?** — Why an alternative approach was NOT chosen
   (e.g., "Avoided recursion here because the input can exceed stack depth limits")
-- **Background context** — The business rule, constraint, or historical reason
-  behind a decision that cannot be inferred from the code alone
+- **Background context** — A durable business rule, constraint, or historical
+  reason behind a decision that cannot be inferred from the code alone; not a
+  transient migration note
 - **Non-obvious trade-offs** — Performance, security, or compatibility
   considerations that influenced the implementation
-- **Workarounds** — Temporary fixes with references to issues or tickets
+- **Workarounds** — Temporary fixes with a link to the issue and the condition
+  under which they can be removed
 - **Purpose and usage of top-level definitions** — see the mandatory rule above
+
+## Comment Durability
+
+Write for the reader who arrives after the migration. A comment must remain
+true and non-obvious beyond the change that motivated it.
+
+- **Durable** reasons — invariants, external constraints, security
+  boundaries, and trade-offs that stay true regardless of version, time, or
+  migration state — belong in the code.
+- **Ephemeral** reasons — migration steps, version-specific workarounds,
+  incidents, and "current state" notes — belong in the commit message, pull
+  request, or changelog. If the code cannot be understood without one, keep
+  it next to the code with a link to the issue or PR and the condition under
+  which it can be removed.
+
+Do not write a comment whose only content is "this is new", "this changed in
+version X", or "this will be removed later". Once the transition ends, it is
+false or obvious, and later readers ask why the code still carries it.
+
+Bad (transition that will soon be common knowledge):
+
+```ruby
+# bin/console needs irb; it is no longer a default gem since Ruby 4.0.
+gem "irb"
+```
+
+Good (durable constraint):
+
+```ruby
+# Keep this idempotent: clients retry on timeout.
+def charge(order_id)
+  # ...
+end
+```
+
+When reviewing code, flag a comment whose justification has expired as
+comment rot. A comment that misleads the reader is more serious than one that
+is merely obsolete.
 
 ## Bad vs Good Examples
 

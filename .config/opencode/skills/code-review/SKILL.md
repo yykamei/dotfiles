@@ -143,6 +143,14 @@ Review the diff with these language-agnostic criteria:
   should have been cleaned up? Flag as Warnings (see the IMPROVE phase
   in the `tdd-workflow` skill for cleanup guidance).
 
+For comments added or changed by the diff, check **comment durability**:
+the reason must remain true and non-obvious after the migration or version
+that motivated it. A comment tied to a completed migration, a specific
+version, or a convention that is becoming standard is **comment rot**.
+Classify a stale or misleading comment as a Warning and an obsolete but
+harmless one as a Suggestion. Do not flag a durable constraint that still
+holds.
+
 If the diff includes plain CSS files (`.css`), also load the `css` skill and
 apply its guidance.
 
@@ -227,6 +235,8 @@ Issues that should be addressed:
 - Missing error handling
 - Incomplete test coverage for critical paths
 - Violations of established patterns
+- Stale or misleading comments that would lead a reader to a wrong
+  conclusion (comment rot)
 - Leftover scaffolding tests from TDD (existence-only checks, redundant
   mock assertions, duplicates after refactoring)
 - Structural design Red Flags (see "Evaluate Design Quality"):
@@ -241,6 +251,7 @@ Improvements that enhance quality:
 - Code style improvements
 - Refactoring opportunities
 - Documentation additions
+- Obsolete but harmless comments whose reasoning is now obvious (comment rot)
 - Minor optimizations
 - Localized design Red Flags (see "Evaluate Design Quality"):
   Overexposure, Pass-Through Methods, Hard-to-name Entity, Comment Repeats
