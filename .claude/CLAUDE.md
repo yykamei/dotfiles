@@ -1123,6 +1123,12 @@ function saveUser(user: User, destination: StorageDestination): void {}
 - **New design**: apply the principles above when choosing module boundaries
   and interfaces. State the intended abstraction contract (what hides what)
   when presenting a design.
+- **Behavior and state placement**: decide where a method lives by whose data
+  it touches, and whether a value becomes state by whether it stays constant
+  for the object's lifetime. A group of arguments passed to several methods is
+  a missing concept, not a parameter list. Treat a smell as a hypothesis and
+  confirm it with a second signal before changing code. Load the
+  `object-modeling` skill for the decision order, examples, and language notes.
 - **Plans**: when a plan introduces or changes a module boundary, a public
   interface, or a new source file other code will call, the plan MUST include
   a `## Design` section. For each affected module, state:
