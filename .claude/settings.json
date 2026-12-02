@@ -19,6 +19,7 @@
       "Bash(xargs:*)",
       "Bash(mkdir -p ~/.worktrees/*)",
       "Bash(mkdir -p ~/.pbi)",
+      "Bash(command cp:*)",
       "Read(~/.config/opencode/**)",
       "Read(~/.claude/**)",
       "Read(~/.worktrees/**)",
