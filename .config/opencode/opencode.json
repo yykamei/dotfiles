@@ -8,9 +8,6 @@
   "instructions": [
     "~/.config/opencode/rules/*.md"
   ],
-  "skills": [
-    "~/.config/opencode/vendor/hallmark/skills"
-  ],
   "permissions": [
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
