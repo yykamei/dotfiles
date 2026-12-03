@@ -193,6 +193,21 @@ Principles rule list the diff patterns that most often signal a Red Flag.
 In self-review, structural design Red Flags are blocking Warnings; see
 "Self-Review After Code Changes".
 
+#### Function-shape cues
+
+Apply these to each changed function. A "yes" is a Warning, not a
+Suggestion, because the reader cannot follow the composition.
+
+- Does a boolean parameter switch which path runs?
+- Does a fetch or scan loop take a predicate callback?
+- Does an async function await two or more different resources?
+- Does a name describe how a value is set instead of when it is true?
+- Is an identifier, key format, or magic value re-derived outside its
+  owning module?
+- Does a caller compensate for a constraint that its callee owns?
+
+Report the function, the cue, and the smallest split that resolves it.
+
 ### 4. Review Metadata Quality (PR Only)
 
 #### PR Description

@@ -39,6 +39,7 @@ SKILL_SOURCE = Path(".config/opencode/skills")
 SKILL_DESTINATION = Path(".claude/skills")
 RULE_ORDER = (
     "core-philosophy.md",
+    "code-shape.md",
     "code-comments.md",
     "commit-granularity.md",
     "breaking-changes.md",

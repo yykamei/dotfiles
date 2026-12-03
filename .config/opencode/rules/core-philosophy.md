@@ -41,7 +41,7 @@ front matter is the index.
 | Phase | Read before acting |
 | --- | --- |
 | Planning | the plan rules below, and the `verify-plan` skill when ordering matters |
-| Writing code | `Code Comment Guidelines`, `Software Design Principles` |
+| Writing code | `Code Shape`, `Code Comment Guidelines`, `Software Design Principles` |
 | Committing | the `git-commit` skill, then the commit granularity rules |
 | Opening a pull request | the `pull-request` skill |
 | Reviewing a diff | the `code-review` skill; delegate security-sensitive diffs to `security-reviewer` |
