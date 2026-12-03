@@ -21,10 +21,8 @@ load the skill through the harness's skill mechanism (or read the `SKILL.md`
 directly if no skill tool is available) and follow it before performing the
 corresponding action.
 
-Let `<skills-dir>` be the platform's user-level skills directories:
-`~/.claude/skills/` for Claude Code, `~/.agents/skills/` for Codex, and
-`~/.config/opencode/skills/`, `~/.agents/skills/`, and `~/.claude/skills/`
-for OpenCode.
+Let `<skills-dir>` be a user-level skill root for your harness, as listed in
+"Where skills live" in Core Philosophy.
 
 1. **Standard workflow skills** (mandatory for any plan that modifies a
    repository):
