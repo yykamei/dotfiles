@@ -17,6 +17,35 @@ I use specialized agents and skills for complex tasks.
 - When a rule references a workflow, it states the principle; the skill owns
   the procedure. Load the relevant skill when executing the workflow.
 
+### Where skills live
+
+Canonical skills are directories named after their ID, each containing a
+`SKILL.md`. Each harness finds user-level skills in its own roots:
+
+| Harness | User-level skill roots |
+| --- | --- |
+| OpenCode | `~/.config/opencode/skills/`, `~/.agents/skills/`, `~/.claude/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.agents/skills/` |
+
+A repository may also ship skills for its own harness; when one exists,
+prefer it over the user-level copy.
+
+Read `<root>/<id>/SKILL.md` before the action the skill governs. When you do
+not know which skill applies, list the directories under your harness's roots
+and read the `name` and `description` lines at the top of each file; that
+front matter is the index.
+
+### Which rule applies when
+
+| Phase | Read before acting |
+| --- | --- |
+| Planning | the plan rules below, and the `verify-plan` skill when ordering matters |
+| Writing code | `Code Comment Guidelines`, `Software Design Principles` |
+| Committing | the `git-commit` skill, then the commit granularity rules |
+| Opening a pull request | the `pull-request` skill |
+| Reviewing a diff | the `code-review` skill; delegate security-sensitive diffs to `security-reviewer` |
+
 ## Key Principles
 
 - **Delegation**: Delegate independent subtasks to subagents and keep working
