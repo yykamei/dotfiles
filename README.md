@@ -1,44 +1,44 @@
 # dotfiles
 
-My Dot Files
+My personal dotfiles.
 
 ## Codex
 
-`.codex/AGENTS.md` と `.codex/agents/*.toml` を Codex のグローバル設定として共有します。
+This repository shares `.codex/AGENTS.md` and `.codex/agents/*.toml` as global Codex settings.
 
-macOS で ChatGPT、Codex アプリ、Codex CLI を終了し、dotfiles で次を実行します。
-Claude から `~/.codex/AGENTS.md` を生成する定期ジョブを設定している場合は、先に停止してください。
+On macOS, quit ChatGPT, the Codex app, and the Codex CLI. If you have a scheduled job that generates `~/.codex/AGENTS.md` from Claude, stop it first. Then run this command from the repository root:
 
 ```sh
 python3 scripts/link-codex.py
 ```
 
-`~/.codex` がこのチェックアウトの `.codex/` を指すようになります。
-移行前の `~/.codex` は `~/.codex-local/home/` に保存されます。
-既存のセッション、認証、端末ごとの `config.toml` はそこへのリンクを通じて使います。
-`.codex/.gitignore` で追跡対象を共有設定に限定しています。
+The script makes `~/.codex` point to `.codex/` in this checkout and saves your previous `~/.codex` directory at `~/.codex-local/home/`. Codex uses symlinks to access your existing sessions, credentials, and machine-specific `config.toml` there. The rules in `.codex/.gitignore` limit Git tracking to shared settings.
 
-すでに `config.toml` がある端末では、`AGENTS.md` 全体を読み込めるよう
-`project_doc_max_bytes = 131072` をファイルのトップレベルに設定してください。
+If your machine already has a `config.toml`, set `project_doc_max_bytes = 131072` at the top level so Codex can read the entire `AGENTS.md` file.
 
-`git clean -fdx` などで端末データへのリンクが消えた場合は、Codex を起動する前に
-同じスクリプトを再実行するとリンクを復旧できます。
+If a command such as `git clean -fdx` removes the symlinks to your local data, rerun the script to restore them before starting Codex.
 
-## エージェント共通設定
+## Shared agent configuration
 
-`.config/opencode/rules/` と `.config/opencode/skills/` を正として、Claude Code と Codex のグローバル設定を同期します。
+Claude Code and Codex use `.config/opencode/rules/` and `.config/opencode/skills/` as the source of truth for their global settings.
 
 ```sh
 python3 scripts/sync-agent-config.py
 python3 scripts/link-agent-skills.py
 ```
 
-`.claude/CLAUDE.md` と `.codex/AGENTS.md` はルールから生成し、`.claude/skills/<name>` は `.config/opencode/skills/<name>` への相対 symlink にします。`.claude/skills` はこのチェックアウトが管理するため、管理外のスキルは置かないでください。ルールやスキルを編集したら `python3 scripts/sync-agent-config.py` を実行してからコミットしてください。新しいルールを追加するときは、`scripts/agent_config.py` の `RULE_ORDER` にも追加します。`--check` は、生成物と symlink が正と一致しているか確認します。
+The sync script generates `.claude/CLAUDE.md` and `.codex/AGENTS.md` from the rules. It also creates a relative symlink from each `.claude/skills/<name>` to `.config/opencode/skills/<name>`. This checkout manages `.claude/skills`, so keep any other skills elsewhere.
 
-`.config/opencode` は Devin plugin としても読み込めるように、`.devin-plugin/plugin.json` と各ルールの `trigger` frontmatter を保持します。frontmatter は Claude Code と Codex 向けの生成物には含めません。
+After editing a rule or skill, run `python3 scripts/sync-agent-config.py` before committing. When adding a rule, include it in `RULE_ORDER` in `scripts/agent_config.py`. Use `--check` to verify that the generated files and symlinks match their sources.
 
-`python3 scripts/link-agent-skills.py` は、`~/.agents/skills` と `~/.claude/skills` に各スキルの相対 symlink を作成します。既存の `find-skills` など管理対象外のエントリには触れず、canonical のスキル名と同名の管理外エントリがある場合は上書きせずにエラーにします。`~/.claude` や `~/.agents` が symlink の場合は書き込みを拒否します。canonical 側で削除・改名されたスキルを指す古いリンクは、`--check` で報告し、書き込み時に削除します。canonical のスキルを指す別名リンクは残します。canonical 側にまだ存在しないスキルを指す意図的な dangling link も、管理対象の古いリンクとして削除します。既存リンクが同じ実体を指していても、相対パスでない場合はエラーにします。
+Devin can also load `.config/opencode` as a plugin. The plugin manifest lives in `.devin-plugin/plugin.json`, and each rule declares its `trigger` in the frontmatter. The sync script strips this frontmatter when generating instructions for Claude Code and Codex.
 
-終了コードは 0（一致）、1（差分あり）、2（エラー）です。`--check` を付けると、リンクを作成せずに確認だけを行います。
+Run `python3 scripts/link-agent-skills.py` to create a relative symlink for each shared skill in both `~/.agents/skills` and `~/.claude/skills`. The script handles existing entries as follows:
 
-信頼できないチェックアウトでは書き込みモードを実行しないでください。まず `--check` で同期漏れがないか確認し、内容を確認できた場合だけ生成してください。
+- It preserves unmanaged entries such as `find-skills`. If an unmanaged entry has the same name as a shared skill, the script reports an error and leaves the entry in place.
+- It refuses to write if `~/.claude` or `~/.agents` is itself a symlink. An existing skill link must use a relative path, even if an absolute link resolves to the correct target.
+- If a shared skill is deleted or renamed, `--check` reports stale links to it. Running the script in write mode removes those links. This also applies to intentionally dangling links to shared skills that do not yet exist. Aliases that point to existing shared skills are preserved.
+
+Use `--check` to check the configuration without creating links. Exit code 0 means the configuration is in sync, 1 means there are differences, and 2 indicates an error.
+
+Only run write mode in a checkout you trust. Run `--check` first to identify anything out of sync, then review the contents before generating files or links.
