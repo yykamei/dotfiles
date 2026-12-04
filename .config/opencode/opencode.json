@@ -24,5 +24,13 @@
     { "action": "edit", "resource": "~/.rbenv/versions/**", "effect": "deny" },
     { "action": "edit", "resource": "~/.cache/**", "effect": "allow" },
     { "action": "edit", "resource": "~/.pbi/**", "effect": "allow" }
-  ]
+  ],
+  "mcp": {
+    "servers": {
+      "honeybadger": {
+        "type": "remote",
+        "url": "https://mcp.honeybadger.io/mcp"
+      }
+    }
+  }
 }
