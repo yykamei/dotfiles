@@ -49,6 +49,7 @@ front matter is the index.
 | Committing | the `git-commit` skill, then the commit granularity rules |
 | Opening a pull request | the `pull-request` skill |
 | Reviewing a diff | the `code-review` skill; delegate security-sensitive diffs to `security-reviewer` |
+| Finishing a task | the `Verification Before Completion` rule |
 
 ## Key Principles
 
