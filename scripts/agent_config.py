@@ -52,6 +52,7 @@ RULE_ORDER = (
     "software-design.md",
     "markdown-fence-safety.md",
     "question-batching.md",
+    "devin-compat.md",
     "language.md",
 )
 MAX_RULE_BYTES = 1_000_000
@@ -66,6 +67,12 @@ mechanism, or by reading the skill's `SKILL.md` directly).
 """
 HEADING = re.compile(r"^#{1,6} ")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
+FRONTMATTER = re.compile(r"\A---\r?\n.*?\r?\n---\r?\n(?:\r?\n)?", re.DOTALL)
+
+
+def strip_frontmatter(text: str) -> str:
+    """Remove YAML frontmatter before rendering harness-agnostic instructions."""
+    return FRONTMATTER.sub("", text, count=1)
 
 
 class ConfigError(RuntimeError):
@@ -157,7 +164,7 @@ def render_rules(root: Path) -> str:
     _validate_rule_set(root)
     sections = []
     for name in RULE_ORDER:
-        text = _read_rule(root, name).strip()
+        text = strip_frontmatter(_read_rule(root, name)).strip()
         try:
             sections.append(demote_headings(text))
         except ConfigError as error:

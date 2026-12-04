@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Git Hygiene at Plan and Work Start
 
 ## When this rule applies

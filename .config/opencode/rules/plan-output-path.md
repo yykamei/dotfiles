@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Plan File Path in Plan Output
 
 ## When this rule applies

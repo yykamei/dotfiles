@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Plan Structure
 
 ## When this rule applies

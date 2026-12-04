@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Core Philosophy
 
 ## When this rule applies

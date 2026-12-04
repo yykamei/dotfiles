@@ -94,6 +94,16 @@ class AgentConfigTest(unittest.TestCase):
         self.assertIn("## Language", rendered)
         self.assertNotIn("\ufeff", rendered)
 
+    def test_render_strips_frontmatter(self) -> None:
+        path = self.root / agent_config.RULE_DIR / "language.md"
+        path.write_text(
+            "---\ntrigger: always_on\n---\n\n# Language\n\nText.\n",
+            encoding="utf-8",
+        )
+        rendered = agent_config.render_rules(self.root)
+        self.assertIn("## Language", rendered)
+        self.assertNotIn("trigger: always_on", rendered)
+
     def test_check_detects_crlf_output(self) -> None:
         agent_config.sync_rules(self.root, check=False)
         path = self.root / agent_config.GENERATED_RULES[0]

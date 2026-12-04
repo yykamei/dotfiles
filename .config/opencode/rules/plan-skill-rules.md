@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Mandatory Skill Rules in Plan Output
 
 ## When this rule applies

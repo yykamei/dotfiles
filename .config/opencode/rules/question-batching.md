@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Question Batching Guidelines
 
 ## When this rule applies

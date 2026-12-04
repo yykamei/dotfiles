@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Self-Review After Code Changes
 
 ## When this rule applies

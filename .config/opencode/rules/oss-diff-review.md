@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Full Diff Review for OSS Changes
 
 ## When this rule applies

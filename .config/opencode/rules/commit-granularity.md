@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Commit and PR Granularity
 
 ## When this rule applies

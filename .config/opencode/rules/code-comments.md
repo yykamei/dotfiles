@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Code Comment Guidelines
 
 ## When this rule applies

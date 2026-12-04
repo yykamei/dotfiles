@@ -1,0 +1,6 @@
+{
+  "name": "opencode-sync",
+  "displayName": "OpenCode Sync",
+  "version": "0.1.0",
+  "description": "OpenCode canonical rules and skills made available as a Devin plugin."
+}

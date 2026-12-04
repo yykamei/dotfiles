@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Software Design Principles
 
 ## When this rule applies
