@@ -41,7 +41,10 @@ even if the change was not classified as security-sensitive.
    Cosmetic Decomposition), and security CRITICAL/HIGH findings, then repeat
    the review. Localized design Red Flags (Overexposure, Pass-Through
    Methods, Hard-to-name Entity, Comment Repeats Code) remain Suggestions.
-5. **Proceed** -- Commit or open the PR only after no blocking findings
+5. **Verify** -- Apply the `Verification Before Completion` rule to the
+   finished change: run the check that exercises the changed behavior and
+   keep its output for the report.
+6. **Proceed** -- Commit or open the PR only after no blocking findings
    remain.
 
 If a structural design Warning cannot be resolved without expanding beyond
