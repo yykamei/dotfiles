@@ -106,9 +106,9 @@ Size" section: target 400 changed lines, hard limit 600.
   work into layers, and re-run this check on each layer.
 - Over 600 lines and splitting would break cohesion (for example, one
   atomic migration or a cohesive change with no clean behavior boundary):
-  ask the user for an explicit exception and record the reason in the PR
-  body. If the plan already records the approval, cite it instead of
-  asking again.
+  ask the user for an explicit exception and record it in the plan (when
+  one exists) and the completion report, never in the PR body. If the plan
+  already records the approval, cite it there instead of asking again.
 
 If the work is already consolidated into one commit, split it before
 opening: create the layer branches bottom-up starting from the base (see
@@ -274,6 +274,23 @@ carries background; compress the sentences instead.
   wrapping is a commit-message convention, not a PR-description one.
 - When conciseness would force you to drop background, keep the
   background and exceed the target instead — cut wording, never context.
+
+### Step 3.7: Write for a Reviewer Without Shared Context
+
+Assume the reader has not seen the plan, a session transcript, or local
+notes, and may arrive years later through `git blame` or `git log`. That
+reader needs the durable reason for the change: the problem, why this
+approach was chosen, and what changed.
+
+Keep the authoring process out of the body. Never state the review-size
+budget, the changed-line count measured against it, an exception waiver, or
+the fact that the user approved one. These describe how the PR was prepared,
+not why it exists, and a reader who does not share that rule cannot act on
+them. Report them to the user in the completion message and, when a plan
+exists, record them there.
+
+`## Operational Notes` describes cautions, monitoring, and rollback for the
+change itself; it is not a place for how the PR was prepared.
 
 ### Step 4: Check CONTRIBUTING Guide and Code of Conduct
 

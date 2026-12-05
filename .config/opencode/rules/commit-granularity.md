@@ -69,7 +69,8 @@ Apply this per layer for a stack.
 - **Plan-time check**: estimate each PR's changed lines in the plan; over the
   hard limit, split before implementation, or record the user's approval when
   splitting would break cohesion. A plan-time approval replaces asking about
-  the exception; cite it.
+  the exception; record it in the plan and report it to the user, never in the
+  PR body or commit message.
 
 ### Stacked Pull Requests
 
