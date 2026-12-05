@@ -307,7 +307,8 @@ Apply this per layer for a stack.
 - **Plan-time check**: estimate each PR's changed lines in the plan; over the
   hard limit, split before implementation, or record the user's approval when
   splitting would break cohesion. A plan-time approval replaces asking about
-  the exception; cite it.
+  the exception; record it in the plan and report it to the user, never in the
+  PR body or commit message.
 
 #### Stacked Pull Requests
 
@@ -691,9 +692,10 @@ restating of the request.
    the change in one or two lines. For a security-sensitive change, name the
    security control being added or changed, if any.
 5. **PR Body Draft** — The complete `--body-file` body for every planned PR,
-   following the `pull-request` skill. Also state the PR boundary,
-   branch/base, draft status, and review-size estimate required by Commit and
-   PR Granularity. Required.
+   following the `pull-request` skill. Also state, outside the body draft, the
+   PR boundary, branch/base, draft status, and review-size estimate required
+   by Commit and PR Granularity; the draft itself carries only what reviewers
+   need. Required.
 6. **Rules for the Implementer** — Required by Mandatory Skill Rules in
    Plan Output.
 7. **Manual Verification** — Only what automated tests cannot cover: exact
