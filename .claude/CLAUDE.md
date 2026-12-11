@@ -474,7 +474,7 @@ confirm the compatibility path you chose is still intact.
 
 When starting planning or implementation work in a Git repository. Planning
 includes read-only exploration; implementation includes code changes, commits,
-and PR creation.
+PR creation, and merging a pull request.
 
 Do NOT run this for standalone questions that neither produce a plan nor change
 the repository. Reviewing or responding to an existing branch or PR is out of
@@ -571,6 +571,24 @@ runs all steps, with 5-7 preparing and cleaning up the branch.
      `git branch --merged <target-remote>/<default-branch>` only, conservatively.
 7. **Delete local branches only.** Do not delete `<target-remote>` branches;
    `git remote prune <target-remote>` handles stale remote-tracking refs.
+
+### After a Merge
+
+Merge a pull request only when the user asks. Once the merge succeeds, bring
+the local repository up to date; this section is the one place where pulling is
+expected, unlike step 2.
+
+1. Confirm the merge with `gh pr view <number> --json state,mergeCommit`, then
+   run `git fetch <target-remote> --prune`.
+2. Fast-forward the main worktree's default branch with
+   `git -C <main-worktree> merge --ff-only <target-remote>/<default-branch>`.
+   When that worktree is not on the default branch, is dirty, or cannot
+   fast-forward, leave it untouched and report why; never force, reset, or
+   stash.
+3. Remove the merged topic worktree and delete its local branch per steps 3
+   and 6. If the merged worktree is the session's working directory, leave it
+   and report. For a stack, run `gh stack sync --prune`.
+4. Report what was updated, what was left untouched, and why.
 
 ## Mandatory Skill Rules in Plan Output
 
