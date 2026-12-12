@@ -27,9 +27,9 @@ restating of the request.
    security control being added or changed, if any.
 5. **PR Body Draft** — The complete `--body-file` body for every planned PR,
    following the `pull-request` skill. Also state, outside the body draft, the
-   PR boundary, branch/base, draft status, and review-size estimate required
-   by Commit and PR Granularity; the draft itself carries only what reviewers
-   need. Required.
+   PR boundary, branch/base, draft status, and the PR's scope: the one intent
+   it delivers and what is out of scope; the draft itself carries only what
+   reviewers need. Required.
 6. **Rules for the Implementer** — Required by Mandatory Skill Rules in
    Plan Output.
 7. **Manual Verification** — Only what automated tests cannot cover: exact

@@ -31,9 +31,11 @@ Apply this per layer for a stack.
 
 ## Granularity
 
-1 PR = 1 commit relative to its base, so PR and commit criteria are identical.
+1 PR = 1 commit relative to its base, and 1 PR = 1 intent. PR and commit
+criteria are identical.
 
-- **1 logical change per unit.** No unrelated concerns.
+- **One intent per unit.** Every change in the PR serves a single purpose; no
+  unrelated concerns.
 - **Refactoring vs. feature addition**: MUST NOT share a commit.
 - **Mechanical vs. semantic changes**: MUST NOT share a commit.
 - **Test and implementation**: same commit.
@@ -50,39 +52,32 @@ Apply this per layer for a stack.
 - Consolidate intermediate commits before pushing (see `git-commit`).
 - If already pushed, ask before force-pushing; `pr-review-response`
   pre-authorizes it.
-- Measure the diff against Reviewable Size before opening; over the hard limit,
-  split and stack when possible.
+- Name the PR's intent before opening; if the diff mixes intents, split it
+  per "Splitting by Intent".
 
-### Reviewable Size
+### Splitting by Intent
 
-- **Target** 400 changed lines; **hard limit** 600, the only gate. Over it a PR
-  MUST NOT open until split into stacked layers (or independent PRs when
-  stacking is impossible) or the user explicitly approves the exception.
-- **Counted**: source, tests, configuration, documentation, and
-  expected-behavior artifacts (fixtures, snapshots, golden files), even when
-  generated or imported; this overrides the exclusions.
-- **Excluded**: lockfiles, vendored code, binary assets, generated code and
-  build output, imported third-party data; note material exclusions in the PR
-  body, including binary ones with no line count.
-- **Split along behavior boundaries**: never by file type, never between tests
-  and their implementation, never a cohesive change only to hit the number.
-- **Plan-time check**: estimate each PR's changed lines in the plan; over the
-  hard limit, split before implementation, or record the user's approval when
-  splitting would break cohesion. A plan-time approval replaces asking about
-  the exception; record it in the plan and report it to the user, never in the
-  PR body or commit message.
+- A PR carries one intent: one problem, one behavior change, or one
+  mechanical transformation. When the diff mixes intents, split it into one
+  PR per intent.
+- Size is not a split criterion. A large mechanical change (a rename, a
+  generated-file refresh) stays in one PR when it serves one intent, and
+  reviewers read every hunk.
+- Split along intent boundaries: never by file type, never between tests and
+  their implementation.
+- **Plan-time check**: name each planned PR's intent in the plan; when a step
+  would mix intents, split it before implementation.
 
 ### Stacked Pull Requests
 
-Keep one session's work in one PR only when it fits the budget. Do not split a
-cohesive task just to create a stack; split when Granularity or Reviewable Size
-requires it, and stack it when the branches can live in the receiving
-repository.
+Keep one session's work in one PR when it carries one intent. Split into a
+stack only when the work contains multiple independent intents, and stack it
+when the branches can live in the receiving repository.
 
 - **Shape**: each PR targets the branch below; only the bottom targets the
   default branch. Cross-fork stacks are unsupported, so a fork contribution or
   a host that rejects stacks uses independent PRs.
-- **1 layer = 1 PR = 1 commit.**
+- **1 layer = 1 PR = 1 commit = 1 intent.**
 - **Order by dependency**: foundational changes at the bottom.
 - **Bottom-up deployability**: each layer builds and passes tests on its base;
   deploy bottom up.
@@ -113,10 +108,10 @@ as a preceding independent PR.
 
 ## Reflecting in Plans
 
-Plan each step as one PR = one commit, enumerate every layer of a stack, and
-state why stacking is not possible when using independent PRs, per the Plan
-Structure rule. Titles are not required; any body placeholder MUST be resolved
-before the PR opens.
+Plan each step as one PR = one commit = one intent, enumerate every layer of a
+stack, and state why stacking is not possible when using independent PRs, per
+the Plan Structure rule. Titles are not required; any body placeholder MUST be
+resolved before the PR opens.
 
 ## Related skills
 
