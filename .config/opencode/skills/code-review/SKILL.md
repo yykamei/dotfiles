@@ -138,6 +138,11 @@ Review the diff with these language-agnostic criteria:
 - **Completeness**: Are all edge cases handled?
 - **Clarity**: Is the code easy to understand?
 - **Consistency**: Does it follow existing patterns in the codebase?
+- **Single intent**: Does the change do one thing? Name the diff's intent in
+  one sentence. If the sentence needs "and" to join unrelated goals, or the
+  diff would be reverted for different reasons, the change mixes intents:
+  propose splitting it into one PR per intent. A large mechanical change that
+  serves a single intent is not a split candidate.
 - **Testability**: Is the code testable? Are tests included?
 - **Test quality**: Are there leftover scaffolding tests from TDD that
   should have been cleaned up? Flag as Warnings (see the IMPROVE phase
@@ -235,6 +240,8 @@ Issues that should be addressed:
 - Missing error handling
 - Incomplete test coverage for critical paths
 - Violations of established patterns
+- Mixed intents: unrelated goals combined in one change; propose splitting it
+  into one PR per intent (see "Single intent")
 - Stale or misleading comments that would lead a reader to a wrong
   conclusion (comment rot)
 - Leftover scaffolding tests from TDD (existence-only checks, redundant

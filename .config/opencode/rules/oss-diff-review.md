@@ -41,15 +41,15 @@ Read all of these ranges:
   repository's default branch.
 - `git diff` and `git diff --cached` for uncommitted changes.
 
-Skip only the paths allowed by the `commit-granularity` rule's Reviewable Size
-exclusions (for example, lockfiles, vendored or generated code, and binary
-assets), and report what you skipped.
+Skip only paths that a human reviewer cannot review line by line (lockfiles,
+vendored or generated code, and binary assets), and report what you skipped.
 
-If the diff exceeds the reviewable size hard limit (600 changed lines), stop
-before committing and propose splitting the change. Do not commit or open a pull
-request without reading the full diff.
+After reading every hunk, confirm that the change serves one intent: one
+problem, one behavior change, or one mechanical transformation. If the diff
+mixes unrelated intents, stop before committing and propose splitting it by
+intent. Do not commit or open a pull request without reading the full diff.
 
-Report the reviewed base, changed files, and changed line counts to the user
+Report the reviewed base, changed files, and the confirmed intent to the user
 before committing.
 
 ## Relationship to Other Rules

@@ -47,15 +47,14 @@ Before composing anything, confirm the PR scope.
 ### Step 0.5: Decide the PR Topology (Stack or Independent)
 
 Decide whether this is a standalone PR or one layer of a stack before
-composing anything.
+composing anything. The deciding factor is intent, not size.
 
-1. Keep one session's work in a single PR only when it fits the Reviewable
-   Size budget in the `commit-granularity` rule. Do not split a cohesive
-   task just to create a stack, but split when the budget or the
-   Granularity criteria require it. If the work fits in one PR, continue
-   to Step 0.6.
-2. If the plan splits the task into multiple PRs because of the
-   `commit-granularity` criteria, open the resulting PRs as a stack
+1. Keep one session's work in a single PR when it carries one intent. Do not
+   split a cohesive task just to create a stack. If the work mixes intents,
+   split it into one PR per intent (Step 0.6) and stack the PRs when they are
+   dependent. If the work fits one intent, continue to Step 0.6.
+2. If the plan splits the task into multiple PRs because each PR carries a
+   distinct intent, open the resulting PRs as a stack
    whenever the layer branches can live in the repository that receives
    the PRs. GitHub does not support cross-fork stacks, so a fork-based
    contribution (for example, sending a PR to a third-party open-source
@@ -81,43 +80,22 @@ composing anything.
    starting a new stack. Confirm the current state with
    `gh stack view --short`.
 
-### Step 0.6: Check the Reviewable Size Budget
+### Step 0.6: Confirm the PR Scope (One Intent)
 
-Measure the reviewable diff against the base before composing the PR.
-Sum the additions and deletions for rows that are not lockfiles, vendored
-or generated code, build output, binary assets (shown as `-`), or imported
-third-party data. Expected-behavior artifacts such as snapshots and golden
-files count even when generated; binary ones have no line count, so list
-them in the PR body. Filter known paths with pathspec excludes when
-convenient; adapt this example to the repository:
+Read the diff against the base and confirm it serves exactly one intent.
+State the intent in one sentence: the problem it solves or the mechanical
+transformation it performs. List anything the PR deliberately leaves out.
 
-```bash
-git diff --numstat <base>...HEAD -- . \
-  ':(exclude)vendor/**' ':(exclude)*.lock' ':(exclude)*.min.js'
-```
+- If the diff mixes unrelated intents, return to Step 0.5 and split it by
+  intent. Do not ask a reviewer to hold several unrelated goals at once.
+- If the diff is large but mechanically uniform (a rename, a generated-file
+  refresh), keep it in one PR and say so in the body, so reviewers read it as
+  one transformation.
+- Split along intent boundaries: never by file type, never between tests and
+  their implementation.
+- For a stack, apply the check to every layer against its own base.
 
-The budget is defined in the `commit-granularity` rule's "Reviewable
-Size" section: target 400 changed lines, hard limit 600.
-
-- At or under 400 lines: proceed to Step 1; the target is met.
-- Over 400 but at or under 600 lines: proceed to Step 1; the target is a
-  preference, not a second gate.
-- Over 600 lines and the work can be split: return to Step 0.5, split the
-  work into layers, and re-run this check on each layer.
-- Over 600 lines and splitting would break cohesion (for example, one
-  atomic migration or a cohesive change with no clean behavior boundary):
-  ask the user for an explicit exception and record it in the plan (when
-  one exists) and the completion report, never in the PR body. If the plan
-  already records the approval, cite it there instead of asking again.
-
-If the work is already consolidated into one commit, split it before
-opening: create the layer branches bottom-up starting from the base (see
-"Build the Stack"), move each behavior's files or hunks into its layer,
-commit each layer, and re-run this check. If the original branch becomes
-the bottom layer and was already pushed, ask the user before force-pushing
-it.
-
-For a stack, apply the check to every layer against its own base.
+Record the intent and the out-of-scope items in the PR body (Step 3.7).
 
 ### Step 1: Determine Language
 
@@ -286,12 +264,10 @@ notes, and may arrive years later through `git blame` or `git log`. That
 reader needs the durable reason for the change: the problem, why this
 approach was chosen, and what changed.
 
-Keep the authoring process out of the body. Never state the review-size
-budget, the changed-line count measured against it, an exception waiver, or
-the fact that the user approved one. These describe how the PR was prepared,
-not why it exists, and a reader who does not share that rule cannot act on
-them. Report them to the user in the completion message and, when a plan
-exists, record them there.
+State the PR's intent and what is deliberately out of scope, rather than
+describing how the PR was prepared. Do not mention the authoring steps,
+review thresholds, or which checks decided the split; a reader who does not
+share those rules cannot act on them.
 
 `## Operational Notes` describes cautions, monitoring, and rollback for the
 change itself; it is not a place for how the PR was prepared.
@@ -443,11 +419,10 @@ https://docs.github.com/en/pull-requests/get-started/about-stacked-prs
 
 ### Layer Rules
 
-- One layer = one logical change = exactly one commit relative to its base
-  branch (see the `commit-granularity` rule).
-- Each layer must fit the Reviewable Size budget on its own diff (target
-  400, hard limit 600 reviewable changed lines). Split along behavior
-  boundaries, never by file type or the test/implementation boundary.
+- One layer = one intent = exactly one commit relative to its base branch
+  (see the `commit-granularity` rule). The layer's diff serves a single
+  purpose, and its title states that purpose. Split along intent boundaries,
+  never by file type or the test/implementation boundary.
 - Order layers bottom to top by dependency. Put foundational changes,
   including migrations and schema changes, in the bottom layer.
 - Keep each layer buildable and tested on top of its base. Upper layers may
