@@ -50,6 +50,7 @@ RULE_ORDER = (
     "self-review.md",
     "verification.md",
     "oss-diff-review.md",
+    "public-private-boundary.md",
     "software-design.md",
     "markdown-fence-safety.md",
     "question-batching.md",

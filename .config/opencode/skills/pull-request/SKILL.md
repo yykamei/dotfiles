@@ -231,6 +231,10 @@ Background or Operational Notes) and include all of the following:
 - A clear statement of how this PR depends on, follows from, or supports that
   related PR.
 
+When the related PR is in a repository less visible than this one, follow the
+`public-private-boundary` rule and omit the URL; record it on the more
+restricted side instead.
+
 Example:
 
 ```markdown
@@ -301,7 +305,9 @@ change itself; it is not a place for how the PR was prepared.
    guidelines (e.g., commit message conventions, branch naming rules, testing
    requirements, sign-off requirements).
 3. If the CONTRIBUTING guide conflicts with other rules (e.g., the git-commit
-   skill), the CONTRIBUTING guide takes precedence.
+   skill), the CONTRIBUTING guide takes precedence. The
+   `public-private-boundary` rule is an exception: it wins over a guide that
+   would require a private reference in a public artifact.
 
 ### Step 5: Draft Policy (Visibility-Based)
 
