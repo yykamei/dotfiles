@@ -52,9 +52,10 @@ runs all steps, with 5-7 preparing and cleaning up the branch.
    - NEVER use `git worktree remove --force`; keep a dirty worktree and report.
    - When its branch is also deleted, remove the worktree FIRST: a branch
      checked out anywhere cannot be deleted.
-   - NEVER remove the main worktree, the session's working directory, a
-     worktree with uncommitted or untracked changes, or one whose merge status
-     is unconfirmed. Report and leave them.
+   - NEVER remove the main worktree, a worktree with uncommitted or untracked
+     changes, or one whose merge status is unconfirmed. Report and leave them.
+   - The session's working directory is removable once the session has moved
+     outside it; see "After a Merge" step 4 for the order.
 4. **Create the workspace** from `<target-remote>/<default-branch>`.
    - **Implementation**: reuse the current topic worktree, or create or reuse
      `~/.worktrees/<repo>/<topic-branch>`, where `<repo>` is the main
@@ -103,8 +104,14 @@ runs all steps, with 5-7 preparing and cleaning up the branch.
      merge status is unconfirmed. Report the last.
    - Non-GitHub repositories have no `gh`: skip squash detection and rely on
      `git branch --merged <target-remote>/<default-branch>` only, conservatively.
-7. **Delete local branches only.** Do not delete `<target-remote>` branches;
-   `git remote prune <target-remote>` handles stale remote-tracking refs.
+7. **Delete local branches only.** Do not delete the branch on
+   `<target-remote>`; leave that to the host's policy (for example GitHub's
+   "automatically delete head branches" setting). `git remote prune
+   <target-remote>` only removes local `refs/remotes/<target-remote>/*` refs
+   whose branch no longer exists on the remote: the ref shown as
+   `<target-remote>/<branch>` is a local cache of the remote, not the remote
+   branch itself, and a branch still on the remote reappears on the next
+   fetch.
 
 ## After a Merge
 
@@ -120,6 +127,12 @@ expected, unlike step 2.
    fast-forward, leave it untouched and report why; never force, reset, or
    stash.
 3. Remove the merged topic worktree and delete its local branch per steps 3
-   and 6. If the merged worktree is the session's working directory, leave it
-   and report. For a stack, run `gh stack sync --prune`.
-4. Report what was updated, what was left untouched, and why.
+   and 6. For a stack, run `gh stack sync --prune`.
+4. When the merged worktree is the session's working directory, move the
+   session to the main worktree first (OpenCode: `tools.opencode.session.move`
+   with `directory` set to the main worktree), confirm with `pwd`, then remove
+   the worktree and delete its branch. The move takes effect at the next safe
+   boundary, so do not run the removal in the same call. When the harness has
+   no session move, ask the user to reopen the session in the main worktree
+   and continue there.
+5. Report what was updated, what was left untouched, and why.
