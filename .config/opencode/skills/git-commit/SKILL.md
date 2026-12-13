@@ -386,3 +386,12 @@ fix: WIP bugfix
 
 (The content of the fix is unclear, and the reason for the fix is not written)
 ```
+
+## Related References
+
+Load these on-demand references before preparing the commit:
+
+- `~/.config/opencode/references/commit-granularity.md` for the one-commit,
+  one-intent rule and commit health.
+- `~/.config/opencode/references/breaking-changes.md` for breaking-change
+  disclosure.

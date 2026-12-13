@@ -132,3 +132,12 @@ For every comment, present:
 
 Do NOT post replies, approve, or resolve review threads on GitHub. All GitHub
 communication is the user's to send.
+
+## Related References
+
+Load these on-demand references before amending the PR:
+
+- `~/.config/opencode/references/commit-granularity.md` for the single-commit
+  rule.
+- `~/.config/opencode/references/public-private-boundary.md` before quoting
+  reviewer context into a public reply.

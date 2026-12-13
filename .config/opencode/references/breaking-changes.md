@@ -1,5 +1,5 @@
 ---
-trigger: always_on
+trigger: on_demand
 ---
 
 # Breaking Changes in Public Repositories

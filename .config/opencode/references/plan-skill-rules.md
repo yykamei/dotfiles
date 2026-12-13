@@ -1,5 +1,5 @@
 ---
-trigger: always_on
+trigger: on_demand
 ---
 
 # Mandatory Skill Rules in Plan Output

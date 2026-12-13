@@ -31,3 +31,10 @@ bounded check with no counterexample establishes the property within the
 stated model and bounds.
 Carry assumptions that need implementation or operational evidence into the
 relevant steps, such as testing recovery after the database commits.
+
+## Related References
+
+- `~/.config/opencode/references/design-gate.md` for when a plan needs a
+  `## Design` section.
+- `~/.config/opencode/references/software-design.md` for the module boundaries
+  the design section must state.

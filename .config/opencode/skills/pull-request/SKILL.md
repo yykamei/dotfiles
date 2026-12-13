@@ -543,3 +543,14 @@ ever run non-interactively, correct every PR afterward: titles with
   merges the whole stack or everything up to a chosen PR. It requires every
   layer to be open and not a draft, so a private/internal stack cannot merge
   until the user asks you to mark the layers ready.
+
+## Related References
+
+Load these on-demand references before opening or editing the pull request:
+
+- `~/.config/opencode/references/commit-granularity.md` for the one-commit,
+  one-intent rule.
+- `~/.config/opencode/references/breaking-changes.md` for breaking-change
+  disclosure.
+- `~/.config/opencode/references/public-private-boundary.md` for what must not
+  cross a visibility boundary.

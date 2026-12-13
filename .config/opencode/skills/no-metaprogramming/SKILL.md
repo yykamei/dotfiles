@@ -228,3 +228,8 @@ Before reaching for metaprogramming, answer every question with "yes":
    internals?
 
 If any answer is "no", do not use metaprogramming.
+
+## Related References
+
+`~/.config/opencode/references/software-design.md` covers module depth and the
+design Red Flags that metaprogramming usually hides.
