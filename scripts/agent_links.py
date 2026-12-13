@@ -1,6 +1,6 @@
-"""Link the canonical skills into Codex and Claude Code home directories.
+"""Link the canonical skills into agent home directories.
 
-Codex reads user skills from `~/.agents/skills` and Claude Code from
+OpenCode reads user skills from `~/.agents/skills` and Claude Code from
 `~/.claude/skills`. This module creates per-skill relative symlinks to the
 canonical tree under `.config/opencode/skills` and refuses to overwrite
 unrelated entries such as `find-skills`.
