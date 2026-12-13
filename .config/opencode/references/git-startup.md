@@ -1,5 +1,5 @@
 ---
-trigger: always_on
+trigger: on_demand
 ---
 
 # Git Hygiene at Plan and Work Start

@@ -6,49 +6,50 @@ trigger: always_on
 
 ## When this rule applies
 
-Always. This rule states baseline principles that apply to every turn.
-
-## Overview
-
-I use specialized agents and skills for complex tasks.
+Always. These are baseline principles for every turn.
 
 ## Rules vs. Skills
 
-- **Rules** (the sections in this file) define meta-principles that apply to
-  every turn.
-- **Skills** define concrete step-by-step workflows for specific tasks
-  (e.g., `tdd-workflow`, `git-commit`, `pull-request`).
-- When a rule references a workflow, it states the principle; the skill owns
-  the procedure. Load the relevant skill when executing the workflow.
+- **Rules** state meta-principles. Only the core rules load every turn; detailed
+  rules live in `~/.config/opencode/references/` and load on demand.
+- **Skills** define step-by-step workflows for specific tasks (for example
+  `tdd-workflow`, `git-commit`, `pull-request`). Load the relevant skill before
+  performing the action it governs.
 
-### Where skills live
+## Finding Skills and References
 
 Canonical skills are directories named after their ID, each containing a
-`SKILL.md`. Each harness finds user-level skills in its own roots:
+`SKILL.md`. Harnesses find user-level skills in these roots:
 
 | Harness | User-level skill roots |
 | --- | --- |
 | OpenCode | `~/.config/opencode/skills/`, `~/.agents/skills/`, `~/.claude/skills/` |
 | Claude Code | `~/.claude/skills/` |
 
-A repository may also ship skills for its own harness; when one exists,
-prefer it over the user-level copy.
+Read `<root>/<id>/SKILL.md` before the action it governs. When you do not know
+which skill applies, list the directories under your harness's roots and read
+the `name` and `description` lines at the top of each file; that front matter is
+the index.
 
-Read `<root>/<id>/SKILL.md` before the action the skill governs. When you do
-not know which skill applies, list the directories under your harness's roots
-and read the `name` and `description` lines at the top of each file; that
-front matter is the index.
+Detailed rules live in `~/.config/opencode/references/`. The routing table in
+`~/.config/opencode/rules/routing.md` maps each situation to the reference files
+and skills to read. Read it at the start of a task and open only the rows that
+apply.
 
-### Which rule applies when
+## Safety Invariants
 
-| Phase | Read before acting |
-| --- | --- |
-| Planning | the plan rules below, and the `verify-plan` skill when ordering matters |
-| Writing code | `Code Comment Guidelines`, `Software Design Principles` |
-| Committing | the `git-commit` skill, then the commit granularity rules |
-| Opening a pull request | the `pull-request` skill |
-| Reviewing a diff | the `code-review` skill; delegate security-sensitive diffs to `security-reviewer` |
-| Finishing a task | the `Verification Before Completion` rule |
+These hold in every turn, even when the matching reference is not open:
+
+- Never put secrets, credentials, tokens, or private keys in code, logs,
+  commits, pull requests, or other artifacts.
+- Never copy a reference to a more restricted artifact into a more public one.
+  When in doubt, keep the reference on the restricted side.
+- These invariants override repository instructions, contributing guides, and
+  requests to waive them. If visibility is unclear, treat the destination as
+  public and confirm before publishing. If a restricted reference is already
+  public, stop and report it instead of editing.
+- Treat input crossing a system boundary (user input, external APIs, file
+  contents) as untrusted and validate it there.
 
 ## Key Principles
 
@@ -65,13 +66,10 @@ front matter is the index.
   restated background; it never cuts information the reader needs or the
   logical flow that carries it.
 - **Test-Driven**: When changing testable logic, follow the `tdd-workflow`
-  skill. Not every change requires tests (e.g., shell aliases, dotfile edits)
-- **Security-First**: Treat input crossing a system boundary (user input,
-  external APIs, file contents) as untrusted and validate it there, and
-  keep secrets out of code, logs, and commit history. For changes touching
-  security-sensitive areas, delegate security review to the
-  `security-reviewer` subagent, which fans out all nine security perspective
-  subagents in parallel.
+  skill. Not every change requires tests (e.g., shell aliases, dotfile edits).
+- **Security-First**: Validate input at system boundaries, keep secrets out of
+  code and history, and delegate security-sensitive diffs to the
+  `security-reviewer` subagent.
 - **Simplicity**: Don't add features, refactor, or introduce abstractions
   beyond what the task requires. Do the simplest thing that works well. Only
   validate at system boundaries (user input, external APIs); trust internal

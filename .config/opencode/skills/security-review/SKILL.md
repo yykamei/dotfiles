@@ -105,3 +105,12 @@ When reporting findings, use this format:
 **Code Example**:
 [Before/After code snippets]
 ```
+
+## Related References
+
+Load these on-demand references alongside this checklist:
+
+- `~/.config/opencode/references/public-private-boundary.md` for visibility
+  boundaries and secrets.
+- `~/.config/opencode/references/self-review.md` for when a security review is
+  mandatory.

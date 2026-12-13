@@ -33,6 +33,9 @@ permissions:
   - action: external_directory
     resource: "*/skills/**"
     effect: allow
+  - action: external_directory
+    resource: "~/.config/opencode/references/**"
+    effect: allow
 ---
 
 # PBI Planner

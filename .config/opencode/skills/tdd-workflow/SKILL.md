@@ -171,3 +171,8 @@ matters beats high coverage of trivial getters and wiring.
 
 Coverage targets apply to the kept suite after jig removal — never
 keep jigs to inflate coverage.
+
+## Related References
+
+`~/.config/opencode/references/verification.md` defines what counts as evidence
+when reporting the finished change.

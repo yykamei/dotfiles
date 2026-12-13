@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import contextlib
 import io
+import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 import agent_config
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 class AgentConfigTest(unittest.TestCase):
@@ -22,6 +26,12 @@ class AgentConfigTest(unittest.TestCase):
         for name in agent_config.RULE_ORDER:
             (rules / name).write_text(
                 f"# Rule {name}\n\nBody of {name}.\n", encoding="utf-8"
+            )
+        references = self.root / agent_config.REFERENCE_DIR
+        references.mkdir(parents=True)
+        for name in agent_config.REFERENCE_ORDER:
+            (references / name).write_text(
+                f"# Reference {name}\n\nBody of {name}.\n", encoding="utf-8"
             )
         skill = self.root / agent_config.SKILL_SOURCE / "example"
         skill.mkdir(parents=True)
@@ -41,7 +51,11 @@ class AgentConfigTest(unittest.TestCase):
             changed, [str(path) for path in agent_config.GENERATED_RULES]
         )
         self.assertEqual(
-            agent_config.GENERATED_RULES, (Path(".claude/CLAUDE.md"),)
+            agent_config.GENERATED_RULES,
+            (
+                Path(".claude/CLAUDE.md"),
+                Path(".config/opencode/.devin-plugin/instructions.md"),
+            ),
         )
         content = (self.root / agent_config.GENERATED_RULES[0]).read_text(
             encoding="utf-8"
@@ -49,7 +63,7 @@ class AgentConfigTest(unittest.TestCase):
         self.assertIn("## Rule core-philosophy.md", content)
 
     def test_render_preserves_headings_inside_fences(self) -> None:
-        path = self.root / agent_config.RULE_DIR / "markdown-fence-safety.md"
+        path = self.root / agent_config.RULE_DIR / "routing.md"
         path.write_text(
             "# Fence\n\n~~~markdown\n# Example\n~~~\n", encoding="utf-8"
         )
@@ -194,8 +208,9 @@ class AgentConfigTest(unittest.TestCase):
 
     def test_check_does_not_create_outputs(self) -> None:
         changed = agent_config.sync_rules(self.root, check=True)
-        self.assertEqual(len(changed), 1)
-        self.assertFalse((self.root / agent_config.GENERATED_RULES[0]).exists())
+        self.assertEqual(len(changed), len(agent_config.GENERATED_RULES))
+        for relative in agent_config.GENERATED_RULES:
+            self.assertFalse((self.root / relative).exists())
 
     def test_main_reports_check_exit_codes(self) -> None:
         with contextlib.redirect_stderr(io.StringIO()):
@@ -379,3 +394,113 @@ class AgentConfigTest(unittest.TestCase):
         )
         with self.assertRaises(agent_config.ConfigError):
             agent_config.sync_skills(self.root, check=False)
+
+    def test_render_rejects_unexpected_reference(self) -> None:
+        (self.root / agent_config.REFERENCE_DIR / "extra.md").write_text(
+            "# Extra\n", encoding="utf-8"
+        )
+        with self.assertRaises(agent_config.ConfigError):
+            agent_config.render_rules(self.root)
+
+    def test_missing_reference_reports_error(self) -> None:
+        path = self.root / agent_config.REFERENCE_DIR / agent_config.REFERENCE_ORDER[0]
+        path.unlink()
+        with self.assertRaises(agent_config.ConfigError):
+            agent_config.render_rules(self.root)
+
+    def test_missing_reference_directory_reports_error(self) -> None:
+        shutil.rmtree(self.root / agent_config.REFERENCE_DIR)
+        with self.assertRaises(agent_config.ConfigError):
+            agent_config.render_rules(self.root)
+
+    def test_refuses_symlinked_reference(self) -> None:
+        outside = Path(self.temp.name) / "outside.md"
+        outside.write_text("# Outside\n", encoding="utf-8")
+        path = self.root / agent_config.REFERENCE_DIR / agent_config.REFERENCE_ORDER[0]
+        path.unlink()
+        path.symlink_to(outside)
+        with self.assertRaises(agent_config.ConfigError):
+            agent_config.render_rules(self.root)
+
+    def test_render_rejects_core_over_budget(self) -> None:
+        path = self.root / agent_config.RULE_DIR / "language.md"
+        path.write_text(
+            "# Language\n\n" + "x" * agent_config.MAX_CORE_BYTES + "\n",
+            encoding="utf-8",
+        )
+        with self.assertRaises(agent_config.ConfigError):
+            agent_config.render_rules(self.root)
+
+    def test_sync_writes_identical_claude_and_devin_output(self) -> None:
+        agent_config.sync_rules(self.root, check=False)
+        claude, devin = agent_config.GENERATED_RULES
+        self.assertEqual(
+            (self.root / claude).read_bytes(), (self.root / devin).read_bytes()
+        )
+
+    def test_repository_core_renders_within_budget(self) -> None:
+        rendered = agent_config.render_rules(REPO_ROOT)
+        self.assertLessEqual(len(rendered.splitlines()), agent_config.MAX_CORE_LINES)
+        self.assertLessEqual(
+            len(rendered.encode("utf-8")), agent_config.MAX_CORE_BYTES
+        )
+
+    def test_repository_routing_lists_every_reference(self) -> None:
+        routing = (REPO_ROOT / agent_config.RULE_DIR / "routing.md").read_text(
+            encoding="utf-8"
+        )
+        found = set(re.findall(r"references/([a-z0-9-]+\.md)", routing))
+        self.assertEqual(found, set(agent_config.REFERENCE_ORDER))
+
+    def test_repository_core_paths_resolve(self) -> None:
+        rendered = agent_config.render_rules(REPO_ROOT)
+        paths = re.findall(
+            r"~/.config/opencode/((?:rules|references)/[a-z0-9-]+\.md)", rendered
+        )
+        self.assertTrue(paths)
+        for relative in paths:
+            self.assertTrue(
+                (REPO_ROOT / ".config/opencode" / relative).is_file(), relative
+            )
+
+    def test_repository_references_declare_on_demand(self) -> None:
+        for name in agent_config.REFERENCE_ORDER:
+            text = (REPO_ROOT / agent_config.REFERENCE_DIR / name).read_text(
+                encoding="utf-8"
+            )
+            self.assertRegex(text, r"\A---\ntrigger: on_demand\n---\n", name)
+
+    def test_repository_core_rules_declare_always_on(self) -> None:
+        for name in agent_config.RULE_ORDER:
+            text = (REPO_ROOT / agent_config.RULE_DIR / name).read_text(
+                encoding="utf-8"
+            )
+            self.assertRegex(text, r"\A---\ntrigger: always_on\n---\n", name)
+
+    def test_repository_core_has_no_task_procedures(self) -> None:
+        rendered = agent_config.render_rules(REPO_ROOT)
+        for heading in (
+            "Commit and PR Granularity",
+            "Pull Request Creation Workflow",
+            "Git Hygiene at Plan and Work Start",
+            "Self-Review After Code Changes",
+            "Verification Before Completion",
+        ):
+            self.assertNotIn(heading, rendered)
+
+    def test_repository_skill_references_resolve(self) -> None:
+        found = 0
+        for skill_md in sorted(
+            (REPO_ROOT / agent_config.SKILL_SOURCE).glob("*/SKILL.md")
+        ):
+            text = skill_md.read_text(encoding="utf-8")
+            for name in re.findall(
+                r"~/.config/opencode/references/([a-z0-9-]+\.md)", text
+            ):
+                found += 1
+                self.assertIn(name, agent_config.REFERENCE_ORDER, str(skill_md))
+                self.assertTrue(
+                    (REPO_ROOT / agent_config.REFERENCE_DIR / name).is_file(),
+                    f"{skill_md}: {name}",
+                )
+        self.assertGreater(found, 0)

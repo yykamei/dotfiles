@@ -324,3 +324,15 @@ For specialized reviews, delegate to appropriate agents:
   report)
 - **Architecture decisions**: Consider consulting domain experts
 - **Performance critical code**: May need profiling or benchmarks
+
+## Related References
+
+Load the on-demand references that match the review from
+`~/.config/opencode/references/`:
+
+- `~/.config/opencode/references/software-design.md` for design principles and
+  Red Flags.
+- `~/.config/opencode/references/self-review.md` for the post-implementation
+  self-review workflow.
+- `~/.config/opencode/references/code-comments.md` for comment durability and
+  comment quality.

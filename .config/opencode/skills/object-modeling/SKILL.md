@@ -136,3 +136,8 @@ every parameter list into an object, trades one shallow design for another and
 adds ceremony. Before changing code, confirm the smell with a second signal:
 the method reaches into another object's data, you can name the bundle you keep
 passing, or the value genuinely outlives the call.
+
+## Related References
+
+`~/.config/opencode/references/software-design.md` defines module depth and the
+Red Flags these heuristics protect against.
