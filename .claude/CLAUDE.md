@@ -34,7 +34,6 @@ Canonical skills are directories named after their ID, each containing a
 | --- | --- |
 | OpenCode | `~/.config/opencode/skills/`, `~/.agents/skills/`, `~/.claude/skills/` |
 | Claude Code | `~/.claude/skills/` |
-| Codex | `~/.agents/skills/` |
 
 A repository may also ship skills for its own harness; when one exists,
 prefer it over the user-level copy.

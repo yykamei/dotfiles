@@ -35,17 +35,18 @@ class AgentConfigTest(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp.cleanup()
 
-    def test_render_demotes_headings_and_writes_both_outputs(self) -> None:
+    def test_render_demotes_headings_and_writes_claude_output(self) -> None:
         changed = agent_config.sync_rules(self.root, check=False)
         self.assertEqual(
-            set(changed), {str(path) for path in agent_config.GENERATED_RULES}
+            changed, [str(path) for path in agent_config.GENERATED_RULES]
         )
-        contents = [
-            (self.root / relative).read_text(encoding="utf-8")
-            for relative in agent_config.GENERATED_RULES
-        ]
-        self.assertEqual(contents[0], contents[1])
-        self.assertIn("## Rule core-philosophy.md", contents[0])
+        self.assertEqual(
+            agent_config.GENERATED_RULES, (Path(".claude/CLAUDE.md"),)
+        )
+        content = (self.root / agent_config.GENERATED_RULES[0]).read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("## Rule core-philosophy.md", content)
 
     def test_render_preserves_headings_inside_fences(self) -> None:
         path = self.root / agent_config.RULE_DIR / "markdown-fence-safety.md"
@@ -193,7 +194,7 @@ class AgentConfigTest(unittest.TestCase):
 
     def test_check_does_not_create_outputs(self) -> None:
         changed = agent_config.sync_rules(self.root, check=True)
-        self.assertEqual(len(changed), 2)
+        self.assertEqual(len(changed), 1)
         self.assertFalse((self.root / agent_config.GENERATED_RULES[0]).exists())
 
     def test_main_reports_check_exit_codes(self) -> None:

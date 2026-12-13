@@ -2,9 +2,9 @@
 
 The rule files under `.config/opencode/rules/` and the skill directories under
 `.config/opencode/skills/` are the source of truth. This module renders the
-aggregate global instruction files used by Claude Code and Codex, links the
-canonical skills into Claude Code's project directory, verifies both in
-`--check` mode, and writes only when a check is not requested.
+aggregate global instruction file used by Claude Code, links the canonical
+skills into its project directory, verifies both in `--check` mode, and writes
+only when a check is not requested.
 
 ```python
 from pathlib import Path
@@ -34,7 +34,7 @@ from agent_paths import (
 )
 
 RULE_DIR = Path(".config/opencode/rules")
-GENERATED_RULES = (Path(".claude/CLAUDE.md"), Path(".codex/AGENTS.md"))
+GENERATED_RULES = (Path(".claude/CLAUDE.md"),)
 SKILL_SOURCE = Path(".config/opencode/skills")
 SKILL_DESTINATION = Path(".claude/skills")
 RULE_ORDER = (
@@ -369,8 +369,7 @@ def main(argv: list[str] | None = None, *, root: Path | None = None) -> int:
     """CLI entry point for sync-agent-config.py."""
     parser = argparse.ArgumentParser(
         description=(
-            "Render and check the Claude Code and Codex global rules and "
-            "skill links."
+            "Render and check the Claude Code global rules and skill links."
         )
     )
     parser.add_argument("--check", action="store_true", help="verify without writing")
