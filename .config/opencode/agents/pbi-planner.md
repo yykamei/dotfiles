@@ -1,7 +1,7 @@
 ---
 description: Plans one PBI for the unattended worker. Read-only; never asks questions.
 mode: primary
-model: opencode-go/step-5#xhigh
+model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: "*"
     resource: "*"
