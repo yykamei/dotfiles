@@ -31,7 +31,7 @@ permissions:
     resource: "*"
     effect: allow
   - action: external_directory
-    resource: "*/skills/**"
+    resource: "~/.config/opencode/skills/**"
     effect: allow
   - action: external_directory
     resource: "~/.config/opencode/references/**"
