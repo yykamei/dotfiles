@@ -34,6 +34,8 @@ relevant steps, such as testing recovery after the database commits.
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 - `~/.config/opencode/references/design-gate.md` for when a plan needs a
   `## Design` section.
 - `~/.config/opencode/references/software-design.md` for the module boundaries

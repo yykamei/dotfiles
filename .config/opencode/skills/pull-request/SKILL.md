@@ -546,6 +546,8 @@ ever run non-interactively, correct every PR afterward: titles with
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 Load these on-demand references before opening or editing the pull request:
 
 - `~/.config/opencode/references/commit-granularity.md` for the one-commit,

@@ -15,7 +15,8 @@ Always. These are baseline principles for every turn.
 ### Rules vs. Skills
 
 - **Rules** state meta-principles. Only the core rules load every turn; detailed
-  rules live in `~/.config/opencode/references/` and load on demand.
+  rules live in `references/` under the agent-configuration root (see
+  `Reference Locations`) and load on demand.
 - **Skills** define step-by-step workflows for specific tasks (for example
   `tdd-workflow`, `git-commit`, `pull-request`). Load the relevant skill before
   performing the action it governs.
@@ -35,10 +36,30 @@ which skill applies, list the directories under your harness's roots and read
 the `name` and `description` lines at the top of each file; that front matter is
 the index.
 
-Detailed rules live in `~/.config/opencode/references/`. The routing table in
+Detailed rules live in the shared `references/` tree under the
+agent-configuration root (see `Reference Locations`). The routing table in
 `~/.config/opencode/rules/routing.md` maps each situation to the reference files
 and skills to read. Read it at the start of a task and open only the rows that
 apply.
+
+### Reference Locations
+
+Paths such as `~/.config/opencode/rules/`, `~/.config/opencode/references/`, and
+`~/.config/opencode/skills/` name the canonical tree. Resolve them against the
+agent-configuration root for the current harness before opening a file:
+
+| Harness | Agent-configuration root |
+| --- | --- |
+| OpenCode | `~/.config/opencode` |
+| Claude Code | `~/.config/opencode` |
+| Devin | the plugin root: the nearest ancestor of `.devin-plugin/instructions.md` that contains both `references/` and `skills/` (locate that file on disk when its path is unknown) |
+
+Read `~/.config/opencode/references/<name>.md` as
+`<root>/references/<name>.md`, and apply the same mapping to `rules/` and
+`skills/`. Do not guess a path, and do not proceed from memory when a reference
+is missing: stop and report the unresolved path. A bare `references/<name>.md`
+inside a skill is relative to that skill's own directory, not to this shared
+tree.
 
 ### Safety Invariants
 
@@ -100,8 +121,9 @@ These hold in every turn, even when the matching reference is not open:
 ## Rule Routing
 
 Only the core rules load every turn. Read this table at the start of a task and
-open the listed files from `~/.config/opencode/references/` before acting. The
-skills column names the workflow skills to load for the same situation.
+open the listed files from the shared `references/` tree before acting; resolve
+the paths through `Reference Locations` in the core rules. The skills column
+names the workflow skills to load for the same situation.
 
 | Situation | References | Skills |
 | --- | --- | --- |

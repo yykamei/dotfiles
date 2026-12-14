@@ -5,8 +5,9 @@ trigger: always_on
 # Rule Routing
 
 Only the core rules load every turn. Read this table at the start of a task and
-open the listed files from `~/.config/opencode/references/` before acting. The
-skills column names the workflow skills to load for the same situation.
+open the listed files from the shared `references/` tree before acting; resolve
+the paths through `Reference Locations` in the core rules. The skills column
+names the workflow skills to load for the same situation.
 
 | Situation | References | Skills |
 | --- | --- | --- |

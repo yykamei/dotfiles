@@ -10,9 +10,9 @@ When operating in Devin.
 
 ## Rule
 
-- Invoke skills through Devin's skill system. Path references to
-  `~/.config/opencode/skills/`, `~/.agents/skills/`, or `~/.claude/skills/`
-  describe the canonical source layout, not paths to inspect in Devin.
+- Resolve every `~/.config/opencode/...` path through `Reference Locations` in
+  the core rules; do not assume those paths exist on the Devin VM. Invoke
+  skills through Devin's skill system.
 - References to the `security-reviewer` OpenCode subagent are not executable
   in Devin cloud sessions. Use the `security-review` skill manually in the
   main session unless the user explicitly asks for a multi-session review.

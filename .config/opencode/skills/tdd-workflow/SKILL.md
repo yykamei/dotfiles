@@ -174,5 +174,7 @@ keep jigs to inflate coverage.
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 `~/.config/opencode/references/verification.md` defines what counts as evidence
 when reporting the finished change.

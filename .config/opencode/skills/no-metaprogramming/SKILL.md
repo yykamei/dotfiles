@@ -231,5 +231,7 @@ If any answer is "no", do not use metaprogramming.
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 `~/.config/opencode/references/software-design.md` covers module depth and the
 design Red Flags that metaprogramming usually hides.

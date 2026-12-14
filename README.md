@@ -11,7 +11,7 @@ python3 scripts/sync-agent-config.py
 python3 scripts/link-agent-skills.py
 ```
 
-Only the core rules in `.config/opencode/rules/` load every turn. Detailed rules live in `.config/opencode/references/` and load on demand through the table in `rules/routing.md` and the "Related References" sections of the skills. Keep a rule in `rules/` only when it must apply to every turn; put task procedures and other detail in `references/`.
+Only the core rules in `.config/opencode/rules/` load every turn. Detailed rules live in `.config/opencode/references/` and load on demand through the table in `rules/routing.md` and the "Related References" sections of the skills. The single definition of how to resolve those paths for each harness is the `Reference Locations` section in the always-loaded core rules. Keep a rule in `rules/` only when it must apply to every turn; put task procedures and other detail in `references/`.
 
 The sync script renders `.claude/CLAUDE.md` and `.config/opencode/.devin-plugin/instructions.md` from the same core rules. It also creates a relative symlink from each `.claude/skills/<name>` to `.config/opencode/skills/<name>`. This checkout manages `.claude/skills`, so keep any other skills elsewhere.
 

@@ -13,6 +13,7 @@ from pathlib import Path
 import agent_config
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+REFERENCE_ROOT_TABLE = "| Harness | Agent-configuration root |"
 
 
 class AgentConfigTest(unittest.TestCase):
@@ -502,5 +503,62 @@ class AgentConfigTest(unittest.TestCase):
                 self.assertTrue(
                     (REPO_ROOT / agent_config.REFERENCE_DIR / name).is_file(),
                     f"{skill_md}: {name}",
+                )
+        self.assertGreater(found, 0)
+
+    def _devin_root(self, instructions: Path) -> Path:
+        for parent in instructions.parents:
+            if (parent / "references").is_dir() and (parent / "skills").is_dir():
+                return parent
+        self.fail(f"no plugin root above {instructions}")
+
+    def test_repository_core_documents_reference_locations_once(self) -> None:
+        rendered = agent_config.render_rules(REPO_ROOT)
+        self.assertRegex(rendered, r"(?m)^### Reference Locations$")
+        self.assertEqual(rendered.count(REFERENCE_ROOT_TABLE), 1)
+        location = rendered.split("\n### Reference Locations\n", 1)[1]
+        for row in ("| OpenCode |", "| Claude Code |", "| Devin |"):
+            self.assertIn(row, location)
+        self.assertIn(".devin-plugin", location)
+
+    def test_repository_devin_compat_defers_to_reference_locations(self) -> None:
+        text = (REPO_ROOT / agent_config.REFERENCE_DIR / "devin-compat.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("Reference Locations", text)
+        self.assertNotIn(REFERENCE_ROOT_TABLE, text)
+
+    def test_repository_skill_references_point_to_reference_locations(self) -> None:
+        found = 0
+        for skill_md in sorted(
+            (REPO_ROOT / agent_config.SKILL_SOURCE).glob("*/SKILL.md")
+        ):
+            text = skill_md.read_text(encoding="utf-8")
+            if "~/.config/opencode/references/" not in text:
+                continue
+            found += 1
+            self.assertIn("Reference Locations", text, str(skill_md))
+        self.assertGreater(found, 0)
+
+    def test_devin_plugin_references_resolve_from_relocated_plugin(self) -> None:
+        plugin = Path(self.temp.name) / "plugin"
+        shutil.copytree(REPO_ROOT / ".config/opencode", plugin)
+        instructions = plugin / ".devin-plugin/instructions.md"
+        self.assertTrue(instructions.is_file())
+        root = self._devin_root(instructions)
+        text = instructions.read_text(encoding="utf-8")
+        for relative in re.findall(
+            r"~/.config/opencode/((?:rules|references)/[a-z0-9-]+\.md)", text
+        ):
+            self.assertTrue((root / relative).is_file(), relative)
+        found = 0
+        for skill_md in sorted((root / "skills").glob("*/SKILL.md")):
+            skill_text = skill_md.read_text(encoding="utf-8")
+            for name in re.findall(
+                r"~/.config/opencode/references/([a-z0-9-]+\.md)", skill_text
+            ):
+                found += 1
+                self.assertTrue(
+                    (root / "references" / name).is_file(), f"{skill_md}: {name}"
                 )
         self.assertGreater(found, 0)
