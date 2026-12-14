@@ -31,10 +31,31 @@ permissions:
     resource: "*"
     effect: allow
   - action: external_directory
-    resource: "*/skills/**"
+    resource: "/private/var/folders/*"
     effect: allow
   - action: external_directory
-    resource: "~/.config/opencode/references/**"
+    resource: "/var/folders/*"
+    effect: allow
+  - action: external_directory
+    resource: "/tmp/*"
+    effect: allow
+  - action: external_directory
+    resource: "/private/tmp/*"
+    effect: allow
+  - action: external_directory
+    resource: "~/.worktrees/*"
+    effect: allow
+  - action: external_directory
+    resource: "*/.config/opencode/skills/*"
+    effect: allow
+  - action: external_directory
+    resource: "*/.config/opencode/references/*"
+    effect: allow
+  - action: external_directory
+    resource: "~/.rbenv/versions/*"
+    effect: allow
+  - action: external_directory
+    resource: "~/.local/state/pbi/*"
     effect: allow
 ---
 
