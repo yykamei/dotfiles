@@ -11,11 +11,13 @@ production. Review code, configurations, and dependencies against the
 criteria below.
 
 > **Automated alternative**: Delegate to the `security-reviewer`
-> subagent instead when you want the full review to run there -- it
+> agent instead when you want the full review to run there -- it
 > dispatches nine per-perspective security subagents in parallel and
-> returns one consolidated, cross-referenced report. Use this skill for
-> manual or main-session reviews and as a reference for the perspective
-> checklists.
+> returns one consolidated, cross-referenced report ending in a single
+> `SECURITY_REVIEW: PASS|BLOCK|ERROR` line. Pass the diff in the prompt
+> (for example `git diff <base>...HEAD`); the orchestrator is read-only
+> and does not run git. Use this skill for manual or main-session reviews
+> and as a reference for the perspective checklists.
 
 ## Core Focus Areas
 
