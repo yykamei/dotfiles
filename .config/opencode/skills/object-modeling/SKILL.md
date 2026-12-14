@@ -139,5 +139,7 @@ passing, or the value genuinely outlives the call.
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 `~/.config/opencode/references/software-design.md` defines module depth and the
 Red Flags these heuristics protect against.

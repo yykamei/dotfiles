@@ -135,6 +135,8 @@ communication is the user's to send.
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 Load these on-demand references before amending the PR:
 
 - `~/.config/opencode/references/commit-granularity.md` for the single-commit

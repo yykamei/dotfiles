@@ -108,6 +108,8 @@ When reporting findings, use this format:
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 Load these on-demand references alongside this checklist:
 
 - `~/.config/opencode/references/public-private-boundary.md` for visibility

@@ -327,6 +327,8 @@ For specialized reviews, delegate to appropriate agents:
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 Load the on-demand references that match the review from
 `~/.config/opencode/references/`:
 

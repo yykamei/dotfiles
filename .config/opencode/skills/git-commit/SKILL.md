@@ -389,6 +389,8 @@ fix: WIP bugfix
 
 ## Related References
 
+Resolve every path below through `Reference Locations` in the core rules.
+
 Load these on-demand references before preparing the commit:
 
 - `~/.config/opencode/references/commit-granularity.md` for the one-commit,
