@@ -16,10 +16,12 @@ self-review the diff against its criteria in the main session.
 
 When the change touches security-sensitive areas (see Security-Sensitive
 Changes below), also delegate security review to the `security-reviewer`
-subagent -- an orchestrator that dispatches all nine per-perspective security
-subagents in parallel and returns one consolidated, cross-referenced report.
-Run it in the same message alongside the code review so both run
-concurrently.
+agent -- an orchestrator that dispatches all nine per-perspective security
+subagents in parallel and returns one consolidated, cross-referenced report
+ending in a single `SECURITY_REVIEW: PASS|BLOCK|ERROR` line. Pass the diff in
+the subagent prompt (for example the output of `git diff <base>...HEAD`); the
+orchestrator is read-only and does not run git. Run it in the same message
+alongside the code review so both run concurrently.
 
 The `security-review` skill remains as a manual reference checklist for the
 main session. If the code review flags security concerns or recommends
@@ -35,12 +37,15 @@ even if the change was not classified as security-sensitive.
    security-sensitive area.
 3. **Review** -- Load the `code-review` skill and review the pending diff in
    the main session. If the change is security-sensitive, also launch the
-   `security-reviewer` subagent in the same message.
+   `security-reviewer` agent in the same message, with the diff in the prompt.
 4. **Handle blocking findings** -- Fix Critical Issues, structural design
    Warnings (Information Leakage, Shallow Module, Temporal Decomposition, and
    Cosmetic Decomposition), and security CRITICAL/HIGH findings, then repeat
-   the review. Localized design Red Flags (Overexposure, Pass-Through
-   Methods, Hard-to-name Entity, Comment Repeats Code) remain Suggestions.
+   the review. A `SECURITY_REVIEW: BLOCK` line means at least one CRITICAL or
+   HIGH finding; treat it as blocking. `SECURITY_REVIEW: ERROR` means the
+   review did not complete: rerun it with the diff instead of assuming it
+   passed. Localized design Red Flags (Overexposure, Pass-Through Methods,
+   Hard-to-name Entity, Comment Repeats Code) remain Suggestions.
 5. **Verify** -- Apply the `Verification Before Completion` rule to the
    finished change: run the check that exercises the changed behavior and
    keep its output for the report.
