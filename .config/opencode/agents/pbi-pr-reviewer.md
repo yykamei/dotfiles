@@ -1,7 +1,7 @@
 ---
 description: Reviews a PBI implementation diff against the approved plan. Read-only; returns APPROVE, REVISE, or ERROR.
 mode: primary
-model: opencode-go/kimi-k3.1-pro#high
+model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: "*"
     resource: "*"

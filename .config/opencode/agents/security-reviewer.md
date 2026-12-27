@@ -6,7 +6,7 @@ description: |
   Use after writing code that handles user input, authentication, API
   endpoints, or sensitive data.
 mode: all
-model: opencode-go/kimi-k3.1-pro#high
+model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: "*"
     resource: "*"

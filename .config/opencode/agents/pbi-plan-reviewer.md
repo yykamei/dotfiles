@@ -1,7 +1,7 @@
 ---
 description: Reviews a PBI plan before implementation. Read-only; returns APPROVE, REVISE, or SPLIT.
 mode: primary
-model: opencode-go/kimi-k3.1-pro#high
+model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: "*"
     resource: "*"
