@@ -4,7 +4,6 @@ description: |
   nine security-reviewer fan-out agents; normally dispatched together with
   the other eight by the security-reviewer orchestrator.
 mode: subagent
-hidden: true
 permissions:
   - action: "*"
     resource: "*"

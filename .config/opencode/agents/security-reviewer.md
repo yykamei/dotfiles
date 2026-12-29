@@ -101,6 +101,10 @@ the dispatch step below is mandatory and parallel.
    - [ ] `security-crypto` -- cryptography usage
    - [ ] `security-logging-audit` -- logging and audit integrity
 
+   Pass each perspective's ID as the `agent` argument (for example
+   `agent: "security-authz"`). Never dispatch a built-in agent such as
+   `general` or `explore`.
+
    Never run them sequentially, never dispatch a subset, and never skip one.
    Each dispatch must include the same scope: the diff, the changed file list,
    the repository context, the worktree path, and the instruction to
