@@ -12,6 +12,7 @@ names the workflow skills to load for the same situation.
 | Situation | References | Skills |
 | --- | --- | --- |
 | Planning a change | `~/.config/opencode/references/plan-structure.md`, `~/.config/opencode/references/design-gate.md`, `~/.config/opencode/references/plan-output-path.md`, `~/.config/opencode/references/plan-skill-rules.md` | `verify-plan` |
+| Planning or reviewing a PBI | `~/.config/opencode/references/external-release-tasks.md` | |
 | Starting work in a Git repository | `~/.config/opencode/references/git-startup.md` | |
 | Writing or changing code | `~/.config/opencode/references/code-comments.md`, `~/.config/opencode/references/software-design.md` | `no-metaprogramming`, `object-modeling` |
 | Implementing testable logic | `~/.config/opencode/references/verification.md` | `tdd-workflow` |

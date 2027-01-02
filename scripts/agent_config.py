@@ -53,6 +53,7 @@ REFERENCE_ORDER = (
     "commit-granularity.md",
     "design-gate.md",
     "devin-compat.md",
+    "external-release-tasks.md",
     "git-startup.md",
     "markdown-fence-safety.md",
     "oss-diff-review.md",
